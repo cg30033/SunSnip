@@ -1,0 +1,104 @@
+ 
+========================================================= 
+  EVO3X SunSnip Build Log 
+  Tue 06/16/2026 22:23:55.31 
+========================================================= 
+ 
+[0/6] Checking working directory... 
+'""' is not recognized as an internal or external command,
+operable program or batch file.
+ERROR: ImageMagick conversion failed. See log for details. 
+      pom.xml found OK. 
+[1/6] Checking Java... 
+C:\Users\admin\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.3.9-hotspot\bin\java.exe
+      openjdk version "25.0.3" 2026-04-21 LTS 
+      OpenJDK Runtime Environment Temurin-25.0.3+9 (build 25.0.3+9-LTS) 
+      OpenJDK 64-Bit Server VM Temurin-25.0.3+9 (build 25.0.3+9-LTS, mixed mode, sharing) 
+C:\Users\admin\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.3.9-hotspot\bin\jpackage.exe
+      jpackage found OK. 
+[2/6] Checking Maven... 
+C:\Users\admin\Downloads\apache-maven-3.9.16-bin\apache-maven-3.9.16\bin\mvn
+C:\Users\admin\Downloads\apache-maven-3.9.16-bin\apache-maven-3.9.16\bin\mvn.cmd
+      Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5) 
+      Maven found OK. 
+[3/6] Checking ImageMagick... 
+C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\magick.exe
+      ImageMagick OK: magick 
+[4/6] Generating icon... 
+ 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< info.ginj:SunSnip >--------------------------
+[INFO] Building EVO3X SunSnip 1.0.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] Parameter 'appContent' is unknown for plugin 'jpackage-maven-plugin:1.6.0:jpackage (jpackage-windows)'
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ SunSnip ---
+[INFO] Copying 133 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ SunSnip ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 144 source files to C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\classes
+[WARNING] /C:/Users/admin/Downloads/EVO3X-SunSnip-v1.0.1 (1)/sunsnip-complete/src/main/java/com/easynth/designer/laf/popup/EaSynthPopup.java:[70,60] javax.swing.JApplet in javax.swing has been deprecated and marked for removal
+[WARNING] /C:/Users/admin/Downloads/EVO3X-SunSnip-v1.0.1 (1)/sunsnip-complete/src/main/java/com/easynth/designer/laf/popup/EaSynthPopup.java:[71,35] javax.swing.JApplet in javax.swing has been deprecated and marked for removal
+[WARNING] /C:/Users/admin/Downloads/EVO3X-SunSnip-v1.0.1 (1)/sunsnip-complete/src/main/java/com/easynth/designer/laf/popup/EaSynthPopup.java:[72,35] javax.swing.JApplet in javax.swing has been deprecated and marked for removal
+[INFO] /C:/Users/admin/Downloads/EVO3X-SunSnip-v1.0.1 (1)/sunsnip-complete/src/main/java/org/netbeans/spi/wizard/WizardPage.java: Some input files use or override a deprecated API.
+[INFO] /C:/Users/admin/Downloads/EVO3X-SunSnip-v1.0.1 (1)/sunsnip-complete/src/main/java/org/netbeans/spi/wizard/WizardPage.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/Users/admin/Downloads/EVO3X-SunSnip-v1.0.1 (1)/sunsnip-complete/src/main/java/org/netbeans/spi/wizard/Util.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/Users/admin/Downloads/EVO3X-SunSnip-v1.0.1 (1)/sunsnip-complete/src/main/java/org/netbeans/spi/wizard/Util.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ SunSnip ---
+[INFO] Copying 15 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ SunSnip ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 1 source file to C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ SunSnip ---
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ SunSnip ---
+[INFO] Building jar: C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\SunSnip-1.0.1.jar
+[INFO] 
+[INFO] --- assembly:3.4.2:single (create-executable-jar) @ SunSnip ---
+[WARNING]  Parameter 'finalName' is read-only, must not be used in configuration
+[INFO] Building jar: C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\SunSnip.jar
+[WARNING] Configuration option 'appendAssemblyId' is set to false.
+Instead of attaching the assembly file: C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\SunSnip.jar, it will become the file for main project artifact.
+NOTE: If multiple descriptors or descriptor-formats are provided for this project, the value of this file will be non-deterministic!
+[WARNING] Replacing pre-existing project main-artifact file: C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\SunSnip-1.0.1.jar
+with assembly file: C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\SunSnip.jar
+[INFO] 
+[INFO] --- jpackage:1.6.0:jpackage (jpackage-windows) @ SunSnip ---
+[INFO] Using: C:\Users\admin\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.3.9-hotspot\bin\jpackage.exe, major version: 25
+[INFO] jpackage options:
+[INFO]   --name EVO3X SunSnip
+[INFO]   --dest C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target\installer
+[INFO]   --type msi
+[INFO]   --app-version 1.0.1
+[INFO]   --copyright Copyright 2024 EVO3X
+[INFO]   --description EVO3X SunSnip — screen capture and recording tool
+[INFO]   --input C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\target
+[INFO]   --vendor EVO3X
+[INFO]   --main-class info.ginj.Ginj
+[INFO]   --main-jar SunSnip.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.484 s
+[INFO] Finished at: 2026-06-16T22:24:48-04:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.panteleyev:jpackage-maven-plugin:1.6.0:jpackage (jpackage-windows) on project SunSnip: File or directory C:\Users\admin\Downloads\EVO3X-SunSnip-v1.0.1 (1)\sunsnip-complete\packaging\icons\SunSnip.ico does not exist -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+ERROR: jpackage FAILED. Full output is in build-log.txt 
+ERROR: Common causes: 
+ERROR:   - WiX not installed (needed for EXE type) 
+ERROR:   - Try changing pom.xml type from EXE to MSI 
+ERROR:  
+ERROR: You can still test right now with: 
+ERROR:   java -jar target\SunSnip.jar 

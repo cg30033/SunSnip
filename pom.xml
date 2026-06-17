@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>info.ginj</groupId>
+    <artifactId>SunSnip</artifactId>
+    <version>1.0.1</version>
+
+    <name>EVO3X SunSnip</name>
+    <description>EVO3X SunSnip — open source multi-platform screen capture and recording tool.</description>
+    <url>https://github.com/Ginj-capture/Ginj</url>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <!-- Change this in one place to update version everywhere -->
+        <app.version>1.0.1</app.version>
+        <app.name>EVO3X SunSnip</app.name>
+        <app.mainClass>info.ginj.Ginj</app.mainClass>
+        <app.vendor>EVO3X</app.vendor>
+        <app.copyright>Copyright 2024 EVO3X</app.copyright>
+        <app.description>EVO3X SunSnip — screen capture and recording tool</app.description>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.8.9</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+            <version>5.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.httpcomponents.core5</groupId>
+            <artifactId>httpcore5</artifactId>
+            <version>5.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>1.8.0-beta4</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-jdk14</artifactId>
+            <version>1.8.0-beta4</version>
+        </dependency>
+        <dependency>
+            <groupId>com.github.tulskiy</groupId>
+            <artifactId>jkeymaster</artifactId>
+            <version>1.3</version>
+        </dependency>
+        <dependency>
+            <groupId>com.github.kokorin.jaffree</groupId>
+            <artifactId>jaffree</artifactId>
+            <version>0.9.6</version>
+        </dependency>
+    </dependencies>
+
+    <repositories>
+        <repository>
+            <id>central</id>
+            <url>https://repo1.maven.org/maven2/</url>
+        </repository>
+    </repositories>
+
+    <build>
+        <plugins>
+
+            <!-- ══════════════════════════════════════════════
+                 1. Compile
+                 ══════════════════════════════════════════════ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+
+            <!-- ══════════════════════════════════════════════
+                 2. Build fat jar (SunSnip.jar) — same as before,
+                    used as input to jpackage
+                 ══════════════════════════════════════════════ -->
+            <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.4.2</version>
+                <executions>
+                    <execution>
+                        <id>create-executable-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <finalName>SunSnip</finalName>
+                            <appendAssemblyId>false</appendAssemblyId>
+                            <descriptorRefs>
+                                <descriptorRef>jar-with-dependencies</descriptorRef>
+                            </descriptorRefs>
+                            <archive>
+                                <manifest>
+                                    <mainClass>${app.mainClass}</mainClass>
+                                </manifest>
+                            </archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- ══════════════════════════════════════════════
+                 3. jpackage — builds native installer
+                    Activated by the 'package-installer' profile.
+                    Run with:  mvn package -P package-installer
+                 ══════════════════════════════════════════════ -->
+        </plugins>
+    </build>
+
+    <!-- ══════════════════════════════════════════════════════════
+         Packaging profiles — one per platform.
+         Only the profile matching your current OS needs to run.
+         CI can run all three on the appropriate runners.
+         ══════════════════════════════════════════════════════════ -->
+    <profiles>
+
+        <!-- ─────────────────────────────
+             Windows — produces .exe installer
+             ───────────────────────────── -->
+        <profile>
+            <id>package-windows</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.panteleyev</groupId>
+                        <artifactId>jpackage-maven-plugin</artifactId>
+                        <version>1.6.0</version>
+                        <executions>
+                            <execution>
+                                <id>jpackage-windows</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>jpackage</goal>
+                                </goals>
+                                <configuration>
+                                    <!-- ── App identity ── -->
+                                    <name>${app.name}</name>
+                                    <appVersion>${app.version}</appVersion>
+                                    <vendor>${app.vendor}</vendor>
+                                    <copyright>${app.copyright}</copyright>
+                                    <description>${app.description}</description>
+
+                                    <!-- ── Input / output ── -->
+                                    <input>${project.build.directory}</input>
+                                    <mainJar>SunSnip.jar</mainJar>
+                                    <mainClass>${app.mainClass}</mainClass>
+                                    <destination>${project.build.directory}/installer</destination>
+
+                                    <!-- ── Icon ── -->
+                                    <icon>packaging/icons/SunSnip.ico</icon>
+
+                                    <!-- ── JVM args ── -->
+                                    <javaOptions>
+                                        <option>-Xmx256m</option>
+                                        <option>-Dfile.encoding=UTF-8</option>
+                                    </javaOptions>
+
+                                    <!-- ── Windows-specific ──
+                                         MSI requires no extra tools (WiX not needed).
+                                         Change to EXE if you have WiX 3.x installed. -->
+                                    <type>MSI</type>
+                                    <winDirChooser>true</winDirChooser>
+                                    <winMenu>true</winMenu>
+                                    <winMenuGroup>EVO3X SunSnip</winMenuGroup>
+                                    <winShortcut>true</winShortcut>
+                                    <winPerUserInstall>false</winPerUserInstall>
+                                    <winConsole>false</winConsole>
+                                    <winUpgradeUuid>2821-6917-3685-7854</winUpgradeUuid>
+
+                                    <!-- ── Extra files bundled into the installer ──
+                                         ffmpeg goes into an 'ffmpeg' subfolder next
+                                         to the launcher, matching the old Install4j layout.
+                                         The ffmpeg4.3.1/Win64/ folder must exist in the repo. -->
+                                    <appContent>
+                                        <content>
+                                            <source>ffmpeg4.3.1/Win64</source>
+                                            <target>ffmpeg</target>
+                                        </content>
+                                    </appContent>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- ─────────────────────────────
+             macOS — produces .dmg
+             ───────────────────────────── -->
+        <profile>
+            <id>package-macos</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.panteleyev</groupId>
+                        <artifactId>jpackage-maven-plugin</artifactId>
+                        <version>1.6.0</version>
+                        <executions>
+                            <execution>
+                                <id>jpackage-macos</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>jpackage</goal>
+                                </goals>
+                                <configuration>
+                                    <name>${app.name}</name>
+                                    <appVersion>${app.version}</appVersion>
+                                    <vendor>${app.vendor}</vendor>
+                                    <copyright>${app.copyright}</copyright>
+                                    <description>${app.description}</description>
+
+                                    <input>${project.build.directory}</input>
+                                    <mainJar>SunSnip.jar</mainJar>
+                                    <mainClass>${app.mainClass}</mainClass>
+                                    <destination>${project.build.directory}/installer</destination>
+
+                                    <icon>packaging/icons/SunSnip.icns</icon>
+
+                                    <javaOptions>
+                                        <option>-Xmx256m</option>
+                                        <option>-Dfile.encoding=UTF-8</option>
+                                    </javaOptions>
+
+                                    <type>DMG</type>
+
+                                    <appContent>
+                                        <content>
+                                            <source>ffmpeg4.3.1/MacOS</source>
+                                            <target>ffmpeg</target>
+                                        </content>
+                                    </appContent>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- ─────────────────────────────
+             Linux — produces .deb
+             ───────────────────────────── -->
+        <profile>
+            <id>package-linux</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.panteleyev</groupId>
+                        <artifactId>jpackage-maven-plugin</artifactId>
+                        <version>1.6.0</version>
+                        <executions>
+                            <execution>
+                                <id>jpackage-linux</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>jpackage</goal>
+                                </goals>
+                                <configuration>
+                                    <name>${app.name}</name>
+                                    <appVersion>${app.version}</appVersion>
+                                    <vendor>${app.vendor}</vendor>
+                                    <copyright>${app.copyright}</copyright>
+                                    <description>${app.description}</description>
+
+                                    <input>${project.build.directory}</input>
+                                    <mainJar>SunSnip.jar</mainJar>
+                                    <mainClass>${app.mainClass}</mainClass>
+                                    <destination>${project.build.directory}/installer</destination>
+
+                                    <icon>packaging/icons/SunSnip.png</icon>
+
+                                    <javaOptions>
+                                        <option>-Xmx256m</option>
+                                        <option>-Dfile.encoding=UTF-8</option>
+                                    </javaOptions>
+
+                                    <!-- Produces a .deb; change to RPM for Red Hat distros -->
+                                    <type>DEB</type>
+                                    <linuxMenuGroup>Graphics</linuxMenuGroup>
+                                    <linuxShortcut>true</linuxShortcut>
+                                    <linuxAppCategory>graphics</linuxAppCategory>
+
+                                    <appContent>
+                                        <content>
+                                            <source>ffmpeg4.3.1/linux_amd64</source>
+                                            <target>ffmpeg</target>
+                                        </content>
+                                    </appContent>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+    </profiles>
+
+</project>

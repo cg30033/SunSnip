@@ -1,0 +1,19 @@
+# Build output
+/releases/
+/target/
+
+# Generated native icons (regenerated from source PNG at build time)
+/packaging/icons/Ginj.ico
+/packaging/icons/Ginj.icns
+/packaging/icons/Ginj.png
+
+# IDE files
+/.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
